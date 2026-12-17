@@ -1,286 +1,123 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#32170f">
-  <title>Amorío di Pizza | Menú y juegos</title>
-  <style>
-    * { box-sizing: border-box; }
-    body {
-      margin: 0;
-      font-family: Arial, sans-serif;
-      background: #fff5e9;
-      color: #32170f;
-      text-align: center;
-    }
-    header {
-      background: #32170f;
-      color: #fff;
-      padding: 25px 12px;
-    }
-    header h1 { margin: 0; font-size: 30px; }
-    header p { color: #ffd59b; margin-bottom: 0; }
-    main {
-      width: 100%;
-      max-width: 650px;
-      margin: auto;
-      padding: 15px;
-    }
-    section {
-      background: #fff;
-      margin: 18px 0;
-      padding: 16px;
-      border-radius: 16px;
-      box-shadow: 0 3px 12px #00000015;
-    }
-    h2 { color: #9b351b; }
-    .menu-img {
-      display: block;
-      width: 100%;
-      height: auto;
-      border-radius: 12px;
-    }
-    button {
-      background: #a83c20;
-      color: #fff;
-      border: 0;
-      padding: 12px 17px;
-      margin: 5px;
-      border-radius: 9px;
-      font-size: 15px;
-      font-weight: bold;
-      cursor: pointer;
-    }
-    button:disabled { opacity: .55; cursor: wait; }
-    #puzzle {
-      display: grid;
-      gap: 3px;
-      width: 100%;
-      max-width: 360px;
-      aspect-ratio: 1;
-      margin: 15px auto;
-      padding: 3px;
-      background: #32170f;
-      border-radius: 8px;
-    }
-    .tile {
-      min-width: 0;
-      min-height: 0;
-      border: 1px solid #fff;
-      border-radius: 3px;
-      background-image: url("foto-rompecabezas.jpg");
-      background-repeat: no-repeat;
-      cursor: pointer;
-    }
-    .tile.empty {
-      background-image: none;
-      background-color: #f2d7b9;
-      border: 1px dashed #9b351b;
-      cursor: default;
-    }
-    #resultado {
-      min-height: 24px;
-      color: #287b35;
-      font-weight: bold;
-    }
-    .wheel {
-      width: 270px;
-      height: 270px;
-      max-width: 80vw;
-      max-height: 80vw;
-      border: 8px solid #32170f;
-      border-radius: 50%;
-      margin: 20px auto;
-      background: conic-gradient(
-        #e84c3d 0deg 72deg,
-        #f6bd45 72deg 144deg,
-        #4a9b65 144deg 216deg,
-        #4386bb 216deg 288deg,
-        #a66bc0 288deg 360deg
-      );
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      transition: transform 4s cubic-bezier(.15,.7,.1,1);
-    }
-    .wheel span {
-      color: #fff;
-      font-size: 18px;
-      font-weight: bold;
-      text-shadow: 1px 1px 3px #32170f;
-    }
-    footer {
-      margin-top: 25px;
-      padding: 20px;
-      background: #32170f;
-      color: #fff;
-    }
-    .nota { font-size: 13px; color: #6d554a; }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#32170f">
+<title>Amorío di Pizza | Menú y juegos</title>
+<style>
+* { box-sizing: border-box; }
+body { margin:0; font-family:Arial,sans-serif; background:#fff5e9; color:#32170f; text-align:center; }
+header { background:#32170f; color:white; padding:25px 12px; }
+header h1 { margin:0; font-size:30px; }
+header p { color:#e9c18c; }
+main { width:100%; max-width:650px; margin:auto; padding:15px; }
+section { background:#fffdf9; margin:18px 0; padding:16px; border-radius:16px; border:1px solid #dfc5a5; box-shadow:0 3px 12px #32170f18; }
+h2 { color:#702d24; }
+.menu-img { display:block; width:100%; height:auto; border-radius:12px; border:2px solid #75402e; }
+button { background:#702d24; color:#fff4e5; border:2px solid #4b241b; padding:12px 17px; margin:5px; border-radius:9px; font-size:15px; font-weight:bold; cursor:pointer; transition:background .2s,transform .2s; }
+button:hover { background:#32170f; transform:translateY(-1px); }
+button:active { background:#4b241b; transform:scale(.97); }
+button:disabled { background:#a58a77; border-color:#806451; opacity:.8; cursor:wait; }
+#puzzle { display:grid; gap:3px; width:100%; max-width:360px; aspect-ratio:1; margin:15px auto; padding:3px; background:#32170f; border:3px solid #75402e; border-radius:8px; }
+.tile { min-width:0; min-height:0; border:1px solid #fff0dd; border-radius:3px; background-image:url("./foto-rompecabezas.jpg"); background-repeat:no-repeat; cursor:pointer; }
+.tile.empty { background-image:none; background-color:#dfc5a5; border:1px dashed #702d24; cursor:default; }
+#resultado { min-height:24px; color:#702d24; font-weight:bold; }
+.wheel { width:270px; height:270px; max-width:80vw; max-height:80vw; border:8px solid #32170f; border-radius:50%; margin:20px auto; background:conic-gradient(#702d24 0deg 72deg,#b98754 72deg 144deg,#4b241b 144deg 216deg,#d6b17a 216deg 288deg,#8c4936 288deg 360deg); display:flex; align-items:center; justify-content:center; transition:transform 4s cubic-bezier(.15,.7,.1,1); }
+.wheel span { color:#fff4e5; font-size:18px; font-weight:bold; text-shadow:1px 1px 3px #32170f; }
+footer { margin-top:25px; padding:20px; background:#32170f; color:#fff4e5; }
+.nota { font-size:13px; color:#705548; }
+</style>
 </head>
 <body>
-  <header>
-    <h1>🍕 Amorío di Pizza 🍕</h1>
-    <p>¡Sabores que enamoran!</p>
-  </header>
-
-  <main>
-    <section>
-      <h2>🧩 ¡Jugá y divertite!</h2>
-      <p>Elegí la dificultad y armá el rompecabezas.</p>
-      <button type="button" onclick="iniciar(3)">Fácil</button>
-      <button type="button" onclick="iniciar(4)">Intermedio</button>
-      <button type="button" onclick="iniciar(5)">Difícil</button>
-      <div id="puzzle" aria-label="Rompecabezas"></div>
-      <p id="resultado" aria-live="polite">¡Elegí un nivel para comenzar!</p>
-      <button type="button" onclick="mezclar()">🔄 Mezclar de nuevo</button>
-    </section>
-
-    <section>
-      <h2>🥟 Menú de empanadas</h2>
-      <img class="menu-img" src="menu-empanadas.jpg" alt="Menú de empanadas">
-    </section>
-
-    <section>
-      <h2>🍕 Menú de pizzas</h2>
-      <img class="menu-img" src="menu-pizzas.jpg" alt="Menú de pizzas">
-    </section>
-
-    <section>
-      <h2>🎡 ¡La ruleta de la suerte!</h2>
-      <p>¡Girale y descubrí qué sorpresa te espera!</p>
-      <div class="wheel" id="ruleta"><span>¡SUERTE!</span></div>
-      <button type="button" id="girar" onclick="girarRuleta()">🎯 GIRAR RULETA</button>
-      <p id="premio" aria-live="polite"></p>
-      <p class="nota">Los resultados son de entretenimiento. Consultá en el local las condiciones de cualquier premio.</p>
-    </section>
-  </main>
-
-  <footer>
-    <h3>❤️ Amorío di Pizza ❤️</h3>
-    <p>¡Gracias por visitarnos!</p>
-  </footer>
-
-  <script>
-    let nivel = 3;
-    let piezas = [];
-    let girando = false;
-    let rotacion = 0;
-
-    function vecinos(indice) {
-      const fila = Math.floor(indice / nivel);
-      const columna = indice % nivel;
-      const opciones = [];
-      if (fila > 0) opciones.push(indice - nivel);
-      if (fila < nivel - 1) opciones.push(indice + nivel);
-      if (columna > 0) opciones.push(indice - 1);
-      if (columna < nivel - 1) opciones.push(indice + 1);
-      return opciones;
-    }
-
-    function renderizar() {
-      const contenedor = document.getElementById("puzzle");
-      contenedor.style.gridTemplateColumns = `repeat(${nivel}, 1fr)`;
-      contenedor.innerHTML = "";
-
-      piezas.forEach((valor, indice) => {
-        const ficha = document.createElement("button");
-        ficha.type = "button";
-        ficha.className = "tile";
-        ficha.setAttribute("aria-label", valor === 0 ? "Espacio vacío" : `Pieza ${valor}`);
-        ficha.style.padding = "0";
-        ficha.style.margin = "0";
-
-        if (valor === 0) {
-          ficha.classList.add("empty");
-          ficha.disabled = true;
-        } else {
-          const original = valor - 1;
-          const fila = Math.floor(original / nivel);
-          const columna = original % nivel;
-          const porcentajeX = nivel === 1 ? 0 : (columna / (nivel - 1)) * 100;
-          const porcentajeY = nivel === 1 ? 0 : (fila / (nivel - 1)) * 100;
-          ficha.style.backgroundSize = `${nivel * 100}% ${nivel * 100}%`;
-          ficha.style.backgroundPosition = `${porcentajeX}% ${porcentajeY}%`;
-          ficha.addEventListener("click", () => mover(indice));
-        }
-        contenedor.appendChild(ficha);
-      });
-    }
-
-    function mover(indice) {
-      const vacio = piezas.indexOf(0);
-      if (!vecinos(vacio).includes(indice)) return;
-
-      [piezas[indice], piezas[vacio]] = [piezas[vacio], piezas[indice]];
-      renderizar();
-
-      if (ganado()) {
-        document.getElementById("resultado").textContent =
-          "🎉 ¡Felicitaciones! ¡Completaste el rompecabezas!";
-      }
-    }
-
-    function ganado() {
-      return piezas.every((valor, indice) =>
-        valor === (indice === piezas.length - 1 ? 0 : indice + 1)
-      );
-    }
-
-    function iniciar(n) {
-      nivel = n;
-      mezclar();
-    }
-
-    function mezclar() {
-      piezas = Array.from({ length: nivel * nivel }, (_, indice) =>
-        indice === nivel * nivel - 1 ? 0 : indice + 1
-      );
-
-      let vacio = piezas.length - 1;
-      for (let i = 0; i < 400; i++) {
-        const opciones = vecinos(vacio);
-        const siguiente = opciones[Math.floor(Math.random() * opciones.length)];
-        [piezas[vacio], piezas[siguiente]] = [piezas[siguiente], piezas[vacio]];
-        vacio = siguiente;
-      }
-
-      document.getElementById("resultado").textContent =
-        "¡A jugar! Tocá las piezas que están al lado del espacio vacío.";
-      renderizar();
-    }
-
-    function girarRuleta() {
-      if (girando) return;
-      girando = true;
-
-      const boton = document.getElementById("girar");
-      const premio = document.getElementById("premio");
-      boton.disabled = true;
-      premio.textContent = "¡La ruleta está girando!";
-
-      const opciones = [
-        "🎁 ¡Premio sorpresa!",
-        "🍕 ¡Una sorpresa deliciosa!",
-        "⭐ ¡Seguí participando!",
-        "🎉 ¡Consultá tu sorpresa en el local!",
-        "❤️ ¡Gracias por jugar!"
-      ];
-      const elegido = Math.floor(Math.random() * opciones.length);
-
-      rotacion += 1800 + Math.random() * 360;
-      document.getElementById("ruleta").style.transform =
-        `rotate(${rotacion}deg)`;
-
-      window.setTimeout(() => {
-        premio.textContent = opciones[elegido];
-        boton.disabled = false;
-        girando = false;
-      }, 4100);
-    }
-
-    iniciar(3);
-  </script>
+<header><h1>🍕 Amorío di Pizza 🍕</h1><p>¡Sabores que enamoran!</p></header>
+<main>
+<section>
+<h2>🧩 ¡Jugá y divertite!</h2>
+<p>Elegí la dificultad y armá el rompecabezas.</p>
+<button onclick="iniciar(3)">Fácil</button>
+<button onclick="iniciar(4)">Intermedio</button>
+<button onclick="iniciar(5)">Difícil</button>
+<div id="puzzle" aria-label="Rompecabezas"></div>
+<p id="resultado" aria-live="polite">¡Elegí un nivel para comenzar!</p>
+<button onclick="mezclar()">🔄 Mezclar de nuevo</button>
+</section>
+<section><h2>🥟 Menú de empanadas</h2><img class="menu-img" src="./menu-empanadas.jpg" alt="Menú de empanadas"></section>
+<section><h2>🍕 Menú de pizzas</h2><img class="menu-img" src="./menu-pizzas.jpg" alt="Menú de pizzas"></section>
+<section>
+<h2>🎡 ¡La ruleta de la suerte!</h2><p>¡Girale y descubrí qué sorpresa te espera!</p>
+<div class="wheel" id="ruleta"><span>¡SUERTE!</span></div>
+<button id="girar" onclick="girarRuleta()">🎯 GIRAR RULETA</button>
+<p id="premio" aria-live="polite"></p>
+<p class="nota">Los resultados son de entretenimiento. Consultá en el local las condiciones de cualquier premio.</p>
+</section>
+</main>
+<footer><h3>❤️ Amorío di Pizza ❤️</h3><p>¡Gracias por visitarnos!</p></footer>
+<script>
+let nivel=3, piezas=[], girando=false, rotacion=0;
+function vecinos(indice) {
+ const fila=Math.floor(indice/nivel), columna=indice%nivel, opciones=[];
+ if(fila>0) opciones.push(indice-nivel);
+ if(fila<nivel-1) opciones.push(indice+nivel);
+ if(columna>0) opciones.push(indice-1);
+ if(columna<nivel-1) opciones.push(indice+1);
+ return opciones;
+}
+function renderizar() {
+ const contenedor=document.getElementById("puzzle");
+ contenedor.style.gridTemplateColumns=`repeat(${nivel}, 1fr)`;
+ contenedor.innerHTML="";
+ piezas.forEach((valor,indice)=>{
+  const ficha=document.createElement("button");
+  ficha.type="button"; ficha.className="tile";
+  ficha.setAttribute("aria-label",valor===0?"Espacio vacío":`Pieza ${valor}`);
+  ficha.style.padding="0"; ficha.style.margin="0";
+  if(valor===0){ ficha.classList.add("empty"); ficha.disabled=true; }
+  else {
+   const original=valor-1, fila=Math.floor(original/nivel), columna=original%nivel;
+   ficha.style.backgroundSize=`${nivel*100}% ${nivel*100}%`;
+   ficha.style.backgroundPosition=`${(columna/(nivel-1))*100}% ${(fila/(nivel-1))*100}%`;
+   ficha.addEventListener("click",()=>mover(indice));
+  }
+  contenedor.appendChild(ficha);
+ });
+}
+function mover(indice) {
+ const vacio=piezas.indexOf(0);
+ if(!vecinos(vacio).includes(indice)) return;
+ [piezas[indice],piezas[vacio]]=[piezas[vacio],piezas[indice]];
+ renderizar();
+ if(ganado()) document.getElementById("resultado").textContent="🎉 ¡Felicitaciones! ¡Completaste el rompecabezas!";
+}
+function ganado() {
+ return piezas.every((valor,indice)=>valor===(indice===piezas.length-1?0:indice+1));
+}
+function iniciar(n){ nivel=n; mezclar(); }
+function mezclar() {
+ piezas=Array.from({length:nivel*nivel},(_,indice)=>indice===nivel*nivel-1?0:indice+1);
+ let vacio=piezas.length-1;
+ for(let i=0;i<400;i++){
+  const opciones=vecinos(vacio), siguiente=opciones[Math.floor(Math.random()*opciones.length)];
+  [piezas[vacio],piezas[siguiente]]=[piezas[siguiente],piezas[vacio]];
+  vacio=siguiente;
+ }
+ document.getElementById("resultado").textContent="¡A jugar! Tocá las piezas que están al lado del espacio vacío.";
+ renderizar();
+}
+function girarRuleta() {
+ if(girando) return;
+ girando=true;
+ const boton=document.getElementById("girar"), premio=document.getElementById("premio");
+ boton.disabled=true; premio.textContent="¡La ruleta está girando!";
+ const opciones=["🎁 ¡Premio sorpresa!","🍕 ¡Una sorpresa deliciosa!","⭐ ¡Seguí participando!","🎉 ¡Consultá tu sorpresa en el local!","❤️ ¡Gracias por jugar!"];
+ const elegido=Math.floor(Math.random()*opciones.length);
+ rotacion+=1800+Math.random()*360;
+ document.getElementById("ruleta").style.transform=`rotate(${rotacion}deg)`;
+ window.setTimeout(()=>{
+  premio.textContent=opciones[elegido]; boton.disabled=false; girando=false;
+ },4100);
+}
+iniciar(3);
+</script>
 </body>
 </html>

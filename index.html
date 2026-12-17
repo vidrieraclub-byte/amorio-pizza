@@ -1,0 +1,196 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#32170f">
+<title>Amorío di Pizza | Menú y juegos</title>
+<style>
+:root{--wood:#32170f;--wood2:#512719;--red:#d93232;--gold:#f4c66c;--cream:#fff2d8;--ink:#29140e}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;padding:18px 12px 36px;background:radial-gradient(ellipse at top,#87502c 0,#3c1d12 50%,#1b0c08 100%);font-family:system-ui,-apple-system,Segoe UI,Roboto,Arial,sans-serif;color:var(--cream)}
+main{max-width:760px;margin:auto}
+header{text-align:center;padding:8px 8px 18px}
+.brand{font-weight:1000;font-size:clamp(2.2rem,9vw,4.2rem);line-height:.98;letter-spacing:-2px;color:#ef4841;text-shadow:3px 4px 0 #160b08,-1px -1px 0 #ffd78c}
+.tag{font-size:.82rem;letter-spacing:3px;text-transform:uppercase;color:#ffe2ad;margin-top:12px}
+.intro{color:#f7e4c5;margin:10px auto 0;max-width:520px}
+.section{background:linear-gradient(145deg,#fffaf0,#fff0d8);color:var(--ink);border:3px solid #d5a45c;border-radius:23px;padding:17px;margin:0 0 19px;box-shadow:0 12px 30px #0007}
+.section h2{font-size:1.35rem;margin:0 0 7px;color:#b5262b}
+.desc{margin:0 0 13px;color:#5c4030;line-height:1.45}
+.puzzle-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;width:min(100%,480px);margin:0 auto 14px;aspect-ratio:3/4;background:#4b2617;padding:5px;border-radius:13px;overflow:hidden}
+.tile{border:0;border-radius:5px;min-width:0;min-height:0;background-image:url('assets/foto-rompecabezas.jpg');background-size:300% 300%;background-repeat:no-repeat;cursor:pointer;box-shadow:inset 0 0 0 1px #ffffff55;touch-action:manipulation}
+.tile.selected{outline:4px solid #e82f78;outline-offset:-4px;filter:brightness(1.18)}
+.actions{display:flex;gap:9px;justify-content:center;flex-wrap:wrap}
+.btn{border:0;border-radius:999px;padding:12px 19px;font-weight:850;font-size:.95rem;background:#e92d79;color:white;box-shadow:0 4px 0 #a91852;cursor:pointer}
+.btn.alt{background:#318b3e;box-shadow:0 4px 0 #1d5d28}
+.status{text-align:center;font-weight:750;color:#7d2525;min-height:25px;margin:11px 0 0}
+.menu-img{display:block;width:100%;height:auto;border-radius:13px;border:1px solid #d7b98c;margin:12px auto 0}
+.menu-caption{font-size:.85rem;color:#73513a;text-align:center;margin:7px 0 0}
+.wheel-wrap{position:relative;width:min(88vw,500px);aspect-ratio:1;margin:5px auto 17px;filter:drop-shadow(0 8px 8px #0005)}
+#wheel{width:100%;height:100%;display:block}
+.pointer{position:absolute;z-index:2;top:-5px;left:50%;transform:translateX(-50%);width:0;height:0;border-left:18px solid transparent;border-right:18px solid transparent;border-top:39px solid #fff0cf;filter:drop-shadow(0 3px 2px #170b06)}
+.spin{display:block;margin:0 auto;border:0;border-radius:999px;background:linear-gradient(#ff6256,#c91f25);color:white;font-size:1.1rem;font-weight:950;padding:14px 32px;box-shadow:0 5px 0 #791318,0 8px 18px #0005;cursor:pointer}
+.spin:disabled{opacity:.65;cursor:wait}
+.result{margin:18px auto 0;padding:13px 12px;border:1px dashed #c68d42;border-radius:14px;background:#fff7e8;min-height:70px;max-width:450px;text-align:center}
+.result small{display:block;color:#80562e;text-transform:uppercase;letter-spacing:1.4px;font-weight:800}
+.result strong{display:block;color:#a91e24;font-size:1.25rem;margin-top:4px}
+.fine{font-size:.78rem;color:#73513a;text-align:center;margin:12px 0 0}
+.qrbox{text-align:center}
+.qrbox p{margin:0 0 12px;color:#5c4030}
+.qr-img{display:block;width:190px;height:190px;object-fit:contain;background:white;padding:8px;border-radius:12px;margin:14px auto;border:1px solid #ddc69e}
+.qr-placeholder{display:grid;place-items:center;width:190px;height:190px;margin:14px auto;background:#fff;border:2px dashed #c68d42;border-radius:12px;color:#8c6038;font-weight:800;padding:15px}
+.qr-url{font-size:.75rem;overflow-wrap:anywhere;color:#73513a;margin-top:8px}
+footer{text-align:center;color:#e9cda4;font-size:.8rem;padding:3px 0 10px}
+@media(max-width:380px){body{padding:12px 8px 28px}.section{padding:13px}.btn{padding:11px 15px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+  <div class="brand">Amorío di Pizza</div>
+  <div class="tag">Pizzería artesanal</div>
+  <p class="intro">¡Bienvenidos! Armá el rompecabezas, conocé nuestro menú y girá la ruleta. 🍕</p>
+</header>
+
+<section class="section" id="rompecabezas">
+  <h2>🧩 ¡Armá el rompecabezas!</h2>
+  <p class="desc">Tocá una pieza y después otra para intercambiarlas. ¿Podés completar la imagen?</p>
+  <div class="puzzle-grid" id="puzzle" aria-label="Rompecabezas de Amorío Pizza"></div>
+  <div class="actions">
+    <button class="btn" id="shuffle">Mezclar piezas</button>
+    <button class="btn alt" id="showImage">Ver imagen completa</button>
+  </div>
+  <div class="status" id="puzzleStatus" aria-live="polite">¡A jugar!</div>
+</section>
+
+<section class="section" id="menu">
+  <h2>🍕 Nuestro menú</h2>
+  <p class="desc">Elegí tus favoritos. Consultá las variedades y los precios.</p>
+  <img class="menu-img" src="assets/menu-pizzas.jpg" alt="Menú de pizzas de Amorío di Pizza" loading="lazy">
+  <p class="menu-caption">Nuestras pizzas</p>
+  <img class="menu-img" src="assets/menu-empanadas.jpg" alt="Menú de empanadas y hamburguesa de Amorío di Pizza" loading="lazy">
+  <p class="menu-caption">Nuestras empanadas y hamburguesa</p>
+</section>
+
+<section class="section" id="ruleta">
+  <h2>🎡 ¡Probá tu suerte!</h2>
+  <p class="desc">Gir&aacute; la ruleta y descubr&iacute; qu&eacute; variedad del men&uacute; sale elegida.</p>
+  <div class="wheel-wrap">
+    <div class="pointer" aria-hidden="true"></div>
+    <canvas id="wheel" width="900" height="900" aria-label="Ruleta con las 14 variedades del menú"></canvas>
+  </div>
+  <button class="spin" id="spin">GIRAR LA RULETA</button>
+  <div class="result" aria-live="polite"><small>La ruleta eligió</small><strong id="result">¿Qué se te antoja hoy?</strong></div>
+  <p class="fine">La ruleta selecciona una variedad del menú al azar. No otorga descuentos ni productos gratis.</p>
+</section>
+
+<section class="section qrbox" id="codigo-qr">
+  <h2>📲 ¡Llevanos en tu celular!</h2>
+  <p>Escaneá este código QR para volver a visitar la página.</p>
+  <div id="qrArea" class="qr-placeholder">El QR se genera cuando la página esté publicada</div>
+  <div class="qr-url" id="pageUrl"></div>
+  <p class="fine">Este código apunta a la dirección pública de esta página.</p>
+</section>
+<footer>❤️ Amorío di Pizza · Pizzería artesanal ❤️</footer>
+</main>
+
+<script>
+/* Rompecabezas de 3 x 3: funciona tocando dos piezas, sin servicios externos. */
+const puzzle=document.getElementById('puzzle');
+const statusEl=document.getElementById('puzzleStatus');
+let order=[0,1,2,3,4,5,6,7,8], selected=null, solvedView=false;
+function drawPuzzle(){
+  puzzle.innerHTML='';
+  order.forEach((piece,pos)=>{
+    const tile=document.createElement('button');
+    tile.className='tile'+(selected===pos?' selected':'');
+    tile.type='button';
+    tile.setAttribute('aria-label',`Pieza ${pos+1}`);
+    const row=Math.floor(piece/3),col=piece%3;
+    tile.style.backgroundPosition=`${col*50}% ${row*50}%`;
+    tile.addEventListener('click',()=>tapTile(pos));
+    puzzle.appendChild(tile);
+  });
+}
+function tapTile(pos){
+  if(solvedView)return;
+  if(selected===null){selected=pos;drawPuzzle();statusEl.textContent='Ahora tocá la pieza con la que querés intercambiarla.';return;}
+  if(selected===pos){selected=null;drawPuzzle();statusEl.textContent='Elegí otra pieza.';return;}
+  [order[selected],order[pos]]=[order[pos],order[selected]];
+  selected=null;drawPuzzle();
+  if(order.every((v,i)=>v===i)){statusEl.textContent='🎉 ¡Felicitaciones! ¡Completaste el rompecabezas!';}
+  else statusEl.textContent='¡Bien! Seguí buscando el lugar de cada pieza.';
+}
+function shufflePuzzle(){
+  selected=null;solvedView=false;order=[0,1,2,3,4,5,6,7,8];
+  // Fisher-Yates; evitar dejarlo resuelto.
+  for(let i=order.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[order[i],order[j]]=[order[j],order[i]];}
+  if(order.every((v,i)=>v===i))[order[0],order[1]]=[order[1],order[0]];
+  drawPuzzle();statusEl.textContent='Piezas mezcladas. ¡A jugar!';
+}
+document.getElementById('shuffle').addEventListener('click',shufflePuzzle);
+document.getElementById('showImage').addEventListener('click',()=>{
+  selected=null;solvedView=true;order=[0,1,2,3,4,5,6,7,8];drawPuzzle();
+  statusEl.textContent='Esta es la imagen completa. Tocá “Mezclar piezas” para volver a jugar.';
+});
+shufflePuzzle();
+
+/* Ruleta: 7 pizzas, 6 empanadas y 1 hamburguesa. */
+const options=[
+'Pizza común','Pizza especial','Pizza napolitana','Pizza roquefort',
+'Pizza 4 quesos','Pizza calabresa','Pizza fugazzeta',
+'Empanada de carne','Empanada de pollo','Empanada de jamón y queso',
+'Empanada de cebolla y queso','Empanada de calabresa y queso',
+'Empanada cortada a cuchillo','Hamburguesa completa (con fritas)'
+];
+const canvas=document.getElementById('wheel'),ctx=canvas.getContext('2d');
+const cx=450,cy=450,r=410,arc=Math.PI*2/options.length;
+const colors=['#d9322d','#f5b92e','#27201c','#e65a31','#f8d36a','#8e2722','#34251f'];
+let angle=0,spinning=false;
+function drawWheel(){
+ ctx.clearRect(0,0,900,900);ctx.save();ctx.translate(cx,cy);ctx.rotate(angle);
+ options.forEach((name,i)=>{
+  const start=-Math.PI/2+i*arc,end=start+arc;
+  ctx.beginPath();ctx.moveTo(0,0);ctx.arc(0,0,r,start,end);ctx.closePath();
+  ctx.fillStyle=colors[i%colors.length];ctx.fill();ctx.strokeStyle='#ffe2a0';ctx.lineWidth=5;ctx.stroke();
+  ctx.save();ctx.rotate(start+arc/2);ctx.textAlign='right';ctx.textBaseline='middle';ctx.fillStyle='#fff8e8';ctx.shadowColor='#160b08';ctx.shadowBlur=5;
+  let lines;
+  if(name.length>19){const words=name.split(' ');lines=[];let line='';words.forEach(w=>{if((line+' '+w).trim().length>17){lines.push(line);line=w;}else line=(line+' '+w).trim();});if(line)lines.push(line);}
+  else lines=[name];
+  const fs=name.length>23?21:name.length>17?24:28;ctx.font=`900 ${fs}px system-ui,sans-serif`;
+  const lineH=fs+3,startY=-(lines.length-1)*lineH/2;
+  lines.forEach((line,j)=>ctx.fillText(line,r-25,startY+j*lineH));
+  ctx.restore();
+ });
+ ctx.beginPath();ctx.arc(0,0,108,0,Math.PI*2);ctx.fillStyle='#a91e24';ctx.fill();ctx.lineWidth=9;ctx.strokeStyle='#ffdc85';ctx.stroke();
+ ctx.fillStyle='#fff0d1';ctx.textAlign='center';ctx.textBaseline='middle';ctx.font='900 34px system-ui';ctx.fillText('AMORÍO',0,-15);ctx.font='bold 27px system-ui';ctx.fillText('DI PIZZA',0,27);
+ ctx.restore();ctx.beginPath();ctx.arc(cx,cy,r+8,0,Math.PI*2);ctx.strokeStyle='#ffd36a';ctx.lineWidth=18;ctx.stroke();
+}
+drawWheel();
+function easeOut(t){return 1-Math.pow(1-t,4);}
+document.getElementById('spin').addEventListener('click',()=>{
+ if(spinning)return;spinning=true;
+ const btn=document.getElementById('spin'),result=document.getElementById('result');
+ btn.disabled=true;result.textContent='¡Está girando…!';
+ const winner=Math.floor(Math.random()*options.length);
+ const current=((angle%(Math.PI*2))+Math.PI*2)%(Math.PI*2);
+ const target=-(winner+.5)*arc;
+ const delta=((target-current)%(Math.PI*2)+Math.PI*2)%(Math.PI*2);
+ const start=angle,finish=angle+Math.PI*2*6+delta,duration=4700,begin=performance.now();
+ function frame(now){const t=Math.min(1,(now-begin)/duration);angle=start+(finish-start)*easeOut(t);drawWheel();
+  if(t<1)requestAnimationFrame(frame);else{angle=finish;drawWheel();result.textContent=options[winner];btn.disabled=false;spinning=false;}}
+ requestAnimationFrame(frame);
+});
+
+/* El QR se arma con la URL real después de publicar en Netlify. */
+const pageUrl=window.location.href;
+document.getElementById('pageUrl').textContent=location.protocol==='file:'?'Después de publicar en Netlify, el QR apuntará a tu enlace público.':pageUrl;
+if(location.protocol!=='file:'){
+ const img=document.createElement('img');img.className='qr-img';img.alt='Código QR para abrir Amorío di Pizza';
+ img.src='https://api.qrserver.com/v1/create-qr-code/?size=300x300&data='+encodeURIComponent(pageUrl);
+ const area=document.getElementById('qrArea');area.className='';area.replaceWith(img);
+}
+</script>
+</body>
+</html>

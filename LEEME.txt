@@ -1,0 +1,16 @@
+AMORÍO DI PIZZA — PÁGINA COMPLETA
+
+Contenido:
+- index.html
+- assets/foto-rompecabezas.jpg (foto enviada para el rompecabezas)
+- assets/menu-pizzas.jpg (menú de pizzas)
+- assets/menu-empanadas.jpg (menú de empanadas y hamburguesa)
+
+PUBLICAR:
+1. Descomprimí este ZIP.
+2. En Netlify Drop (https://app.netlify.com/drop), subí la carpeta amorio_pagina completa.
+3. Abrí el enlace público que te entrega Netlify.
+4. El QR de la página se genera al abrir el enlace publicado.
+
+No necesita Supabase ni base de datos. El rompecabezas y la ruleta funcionan en el navegador.
+El QR se carga desde un servicio externo de generación de QR y apunta al enlace público.
